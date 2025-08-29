@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Django
+*.log
+*.pot
+*.pyc
+db.sqlite3
+
+# Migrations cache
+*/migrations/__pycache__/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
