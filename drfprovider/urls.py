@@ -24,6 +24,8 @@ from rest_framework.routers import DefaultRouter
 # ViewSets Based Views
 router = DefaultRouter()
 router.register("api/viewsetemployees", views.EmployeeViewSet)
+router.register("api/viewsetdepartments", views.DeparmentViewSet)
+router.register("api/viewsetcountries", views.CountryViewSet)
 
 urlpatterns = [
     path("admin/", admin.site.urls),

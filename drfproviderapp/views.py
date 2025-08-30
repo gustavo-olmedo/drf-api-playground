@@ -9,8 +9,12 @@ from django.http import Http404
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters
 
-from drfproviderapp.models import Employee
-from drfproviderapp.serializers import EmployeeSerializer
+from drfproviderapp.models import Employee, Department, Country
+from drfproviderapp.serializers import (
+    EmployeeSerializer,
+    DepartmentSerializer,
+    CountrySerializer,
+)
 
 
 # Custom pagination to override size
@@ -163,3 +167,13 @@ class EmployeeViewSet(viewsets.ModelViewSet):
     ordering_fields = ["FirstName", "LastName"]
     ordering = ["id"]  # default sorting id (ascending)
     # ordering = ["-id"]  # default sorting id descending
+
+
+class DeparmentViewSet(viewsets.ModelViewSet):
+    queryset = Department.objects.all()
+    serializer_class = DepartmentSerializer
+
+
+class CountryViewSet(viewsets.ModelViewSet):
+    queryset = Country.objects.all()
+    serializer_class = CountrySerializer
