@@ -104,6 +104,7 @@ class EmployeeListMixinTest(
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
     pagination_class = EmployeeCustomPagination  # override pagination
+    filterset_fields = ["FirstName", "LastName", "Salary"]
 
     def get(self, request):
         return self.list(request)
@@ -136,6 +137,7 @@ class EmployeeListGenericTest(generics.ListCreateAPIView):
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
     pagination_class = EmployeeCustomPagination  # override pagination
+    filterset_fields = ["FirstName", "LastName", "Salary"]
 
 
 class EmployeeDetailGenericTest(generics.RetrieveUpdateDestroyAPIView):
@@ -148,3 +150,4 @@ class EmployeeViewSet(viewsets.ModelViewSet):
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
     pagination_class = EmployeeCustomPagination  # override pagination
+    filterset_fields = ["FirstName", "LastName", "Salary"]
