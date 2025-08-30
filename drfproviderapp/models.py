@@ -14,7 +14,7 @@ class Employee(models.Model):
     Department = models.ForeignKey(
         "Department", default=0, on_delete=models.CASCADE, related_name="Departments"
     )
-    Department = models.ForeignKey(
+    Country = models.ForeignKey(
         "Country", default=0, on_delete=models.CASCADE, related_name="Countries"
     )
 

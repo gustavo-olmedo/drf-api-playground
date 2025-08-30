@@ -169,7 +169,7 @@ class EmployeeViewSet(viewsets.ModelViewSet):
     # ordering = ["-id"]  # default sorting id descending
 
 
-class DeparmentViewSet(viewsets.ModelViewSet):
+class DepartmentViewSet(viewsets.ModelViewSet):
     queryset = Department.objects.all()
     serializer_class = DepartmentSerializer
 
