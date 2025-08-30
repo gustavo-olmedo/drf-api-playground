@@ -152,9 +152,14 @@ class EmployeeViewSet(viewsets.ModelViewSet):
     serializer_class = EmployeeSerializer
     pagination_class = EmployeeCustomPagination  # override pagination
     # filter_backends = [DjangoFilterBackend]  # we can add this or in settings globally
-    filter_backends = [filters.SearchFilter, DjangoFilterBackend]
-    filterset_fields = ["FirstName", "LastName", "Salary"]
-    search_fields = ["FirstName", "LastName", "Salary"]
+    # filterset_fields = ["FirstName", "LastName", "Salary"]
 
+    # filter_backends = [filters.SearchFilter, DjangoFilterBackend]
+    # search_fields = ["FirstName", "LastName", "Salary"]
     # search_fields = ["^FirstName", "^LastName"]  # starts with
     # search_fields = ["=FirstName", "=LastName"]  # exact match
+
+    filter_backends = [filters.OrderingFilter]
+    ordering_fields = ["FirstName", "LastName"]
+    ordering = ["id"]  # default sorting id (ascending)
+    # ordering = ["-id"]  # default sorting id descending
