@@ -19,6 +19,12 @@ from django.contrib import admin
 from django.urls import path, include
 from drfproviderapp import views
 
+from rest_framework.routers import DefaultRouter
+
+# ViewSets Based Views
+router = DefaultRouter()
+router.register("api/viewsetemployees", views.EmployeeViewSet)
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api-auth/", include("rest_framework.urls")),
@@ -34,4 +40,6 @@ urlpatterns = [
     # Generic API Based views
     path("api/gbvemployees/", views.EmployeeListGenericTest.as_view()),
     path("api/gbvemployees/<int:pk>", views.EmployeeDetailGenericTest.as_view()),
+    # ViewSets Based Views
+    path("", include(router.urls)),
 ]

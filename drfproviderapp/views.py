@@ -3,7 +3,9 @@ from rest_framework.decorators import api_view, APIView
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework import generics, mixins
+from rest_framework import viewsets
 from django.http import Http404
+
 
 from drfproviderapp.models import Employee
 from drfproviderapp.serializers import EmployeeSerializer
@@ -129,5 +131,11 @@ class EmployeeListGenericTest(generics.ListCreateAPIView):
 
 
 class EmployeeDetailGenericTest(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Employee.objects.all()
+    serializer_class = EmployeeSerializer
+
+
+# ViewSets Based views
+class EmployeeViewSet(viewsets.ModelViewSet):
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
