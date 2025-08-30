@@ -22,7 +22,7 @@ def employee_list(request):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-@api_view(["GET", "PUT"])
+@api_view(["GET", "PUT", "DELETE"])
 def employee_detail(request, pk):
     try:
         employee = Employee.objects.get(pk=pk)
@@ -34,9 +34,12 @@ def employee_detail(request, pk):
         return Response(serializer.data)
 
     elif request.method == "PUT":
-
         serializer = EmployeeSerializer(employee, data=request.data)
         if serializer.is_valid():
             serializer.save()
-            return Response(serializer.data)
+            return Response(serializer.data, status=status.HTTP_200_OK)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    elif request.method == "DELETE":
+        employee.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
