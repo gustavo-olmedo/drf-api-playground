@@ -22,6 +22,10 @@ from drfproviderapp import views
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api-auth/", include("rest_framework.urls")),
+    # Function Based Views
     path("api/fbvemployees/", views.employee_list),
     path("api/fbvemployees/<int:pk>", views.employee_detail),
+    # Class Based Views
+    path("api/cbvemployees/", views.EmployeeList.as_view()),
+    path("api/cbvemployees/<int:pk>", views.EmployeeDetail.as_view()),
 ]
