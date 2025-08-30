@@ -31,4 +31,7 @@ urlpatterns = [
     # Mixins Based Views
     path("api/mbvemployees/", views.EmployeeListMixinTest.as_view()),
     path("api/mbvemployees/<int:pk>", views.EmployeeDetailMixinTest.as_view()),
+    # Generic API Based views
+    path("api/gbvemployees/", views.EmployeeListGenericTest.as_view()),
+    path("api/gbvemployees/<int:pk>", views.EmployeeDetailGenericTest.as_view()),
 ]

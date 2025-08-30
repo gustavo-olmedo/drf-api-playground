@@ -120,3 +120,14 @@ class EmployeeDetailMixinTest(
 
     def delete(self, request, pk):
         return self.delete(request, pk)
+
+
+# Generic API Based views
+class EmployeeListGenericTest(generics.ListCreateAPIView):
+    queryset = Employee.objects.all()
+    serializer_class = EmployeeSerializer
+
+
+class EmployeeDetailGenericTest(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Employee.objects.all()
+    serializer_class = EmployeeSerializer
