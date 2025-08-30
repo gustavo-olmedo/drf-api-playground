@@ -2,6 +2,7 @@ from django.shortcuts import render
 from rest_framework.decorators import api_view, APIView
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework import generics, mixins
 from django.http import Http404
 
 from drfproviderapp.models import Employee
@@ -86,3 +87,36 @@ class EmployeeDetail(APIView):
         employee = self.get_employee(pk)
         employee.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+# Mixins Based Views: get some especial handlers that helps with some operations without too much code.
+class EmployeeListMixinTest(
+    mixins.ListModelMixin, mixins.CreateModelMixin, generics.GenericAPIView
+):
+    queryset = Employee.objects.all()
+    serializer_class = EmployeeSerializer
+
+    def get(self, request):
+        return self.list(request)
+
+    def post(self, request):
+        return self.create(request)
+
+
+class EmployeeDetailMixinTest(
+    mixins.RetrieveModelMixin,
+    mixins.UpdateModelMixin,
+    mixins.DestroyModelMixin,
+    generics.GenericAPIView,
+):
+    queryset = Employee.objects.all()
+    serializer_class = EmployeeSerializer
+
+    def get(self, request, pk):
+        return self.retrieve(request, pk)
+
+    def put(self, request, pk):
+        return self.update(request, pk)
+
+    def delete(self, request, pk):
+        return self.delete(request, pk)

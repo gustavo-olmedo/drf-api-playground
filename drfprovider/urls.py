@@ -28,4 +28,7 @@ urlpatterns = [
     # Class Based Views
     path("api/cbvemployees/", views.EmployeeList.as_view()),
     path("api/cbvemployees/<int:pk>", views.EmployeeDetail.as_view()),
+    # Mixins Based Views
+    path("api/mbvemployees/", views.EmployeeListMixinTest.as_view()),
+    path("api/mbvemployees/<int:pk>", views.EmployeeDetailMixinTest.as_view()),
 ]
