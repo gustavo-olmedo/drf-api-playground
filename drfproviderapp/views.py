@@ -4,11 +4,17 @@ from rest_framework.response import Response
 from rest_framework import status
 from rest_framework import generics, mixins
 from rest_framework import viewsets
+from rest_framework.pagination import PageNumberPagination
 from django.http import Http404
 
 
 from drfproviderapp.models import Employee
 from drfproviderapp.serializers import EmployeeSerializer
+
+
+# Custom pagination to override size
+class EmployeeCustomPagination(PageNumberPagination):
+    page_size = 3
 
 
 # Function Based Views
@@ -97,6 +103,7 @@ class EmployeeListMixinTest(
 ):
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
+    pagination_class = EmployeeCustomPagination  # override pagination
 
     def get(self, request):
         return self.list(request)
@@ -128,6 +135,7 @@ class EmployeeDetailMixinTest(
 class EmployeeListGenericTest(generics.ListCreateAPIView):
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
+    pagination_class = EmployeeCustomPagination  # override pagination
 
 
 class EmployeeDetailGenericTest(generics.RetrieveUpdateDestroyAPIView):
@@ -139,3 +147,4 @@ class EmployeeDetailGenericTest(generics.RetrieveUpdateDestroyAPIView):
 class EmployeeViewSet(viewsets.ModelViewSet):
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
+    pagination_class = EmployeeCustomPagination  # override pagination
