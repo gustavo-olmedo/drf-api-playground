@@ -7,6 +7,7 @@ from rest_framework import viewsets
 from rest_framework.pagination import PageNumberPagination
 from django.http import Http404
 from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import filters
 
 from drfproviderapp.models import Employee
 from drfproviderapp.serializers import EmployeeSerializer
@@ -150,5 +151,10 @@ class EmployeeViewSet(viewsets.ModelViewSet):
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
     pagination_class = EmployeeCustomPagination  # override pagination
-    filter_backends = [DjangoFilterBackend]  # we can add this or in settings globally
+    # filter_backends = [DjangoFilterBackend]  # we can add this or in settings globally
+    filter_backends = [filters.SearchFilter, DjangoFilterBackend]
     filterset_fields = ["FirstName", "LastName", "Salary"]
+    search_fields = ["FirstName", "LastName", "Salary"]
+
+    # search_fields = ["^FirstName", "^LastName"]  # starts with
+    # search_fields = ["=FirstName", "=LastName"]  # exact match
