@@ -53,3 +53,12 @@ class APIEndpointsTests(TestCase):
         r = self.client.get(f"/api/fbvemployees/{self.employee.id}")
         self.assertEqual(r.status_code, status.HTTP_200_OK)
         self.assertEqual(r.json().get("id"), self.employee.id)
+
+    # Class Based Views (APIView)
+    def test_cbv_employee_list(self):
+        r = self.client.get("/api/cbvemployees/")
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
+
+    def test_cbv_employee_detail(self):
+        r = self.client.get(f"/api/cbvemployees/{self.employee.id}")
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
