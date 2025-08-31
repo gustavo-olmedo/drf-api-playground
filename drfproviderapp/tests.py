@@ -62,3 +62,12 @@ class APIEndpointsTests(TestCase):
     def test_cbv_employee_detail(self):
         r = self.client.get(f"/api/cbvemployees/{self.employee.id}")
         self.assertEqual(r.status_code, status.HTTP_200_OK)
+
+    # Mixins Based Views
+    def test_mixin_employee_list(self):
+        r = self.client.get("/api/mbvemployees/")
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
+
+    def test_mixin_employee_detail(self):
+        r = self.client.get(f"/api/mbvemployees/{self.employee.id}")
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
