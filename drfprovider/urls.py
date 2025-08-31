@@ -20,6 +20,7 @@ from django.urls import path, include
 from drfproviderapp import views
 
 from rest_framework.routers import DefaultRouter
+from rest_framework.authtoken.views import obtain_auth_token
 
 # ViewSets Based Views
 router = DefaultRouter()
@@ -44,4 +45,5 @@ urlpatterns = [
     path("api/gbvemployees/<int:pk>", views.EmployeeDetailGenericTest.as_view()),
     # ViewSets Based Views
     path("", include(router.urls)),
+    path("get-api-auth-token/", obtain_auth_token, name="api-auth-token"),
 ]
