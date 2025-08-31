@@ -8,6 +8,8 @@ from rest_framework.pagination import PageNumberPagination
 from django.http import Http404
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters
+from rest_framework.authentication import BasicAuthentication
+from rest_framework.permissions import IsAuthenticated
 
 from drfproviderapp.models import Employee, Department, Country
 from drfproviderapp.serializers import (
@@ -172,6 +174,8 @@ class EmployeeViewSet(viewsets.ModelViewSet):
 class DepartmentViewSet(viewsets.ModelViewSet):
     queryset = Department.objects.all()
     serializer_class = DepartmentSerializer
+    authentication_classes = [BasicAuthentication]
+    permission_classes = [IsAuthenticated]
 
 
 class CountryViewSet(viewsets.ModelViewSet):
