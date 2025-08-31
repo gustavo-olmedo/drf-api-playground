@@ -146,3 +146,15 @@ class APIEndpointsTests(TestCase):
     def test_delete_employee(self):
         r = self.client.delete(f"/api/viewsetemployees/{self.employee.id}/")
         self.assertEqual(r.status_code, status.HTTP_204_NO_CONTENT)
+
+    # Token endpoint sanity check
+    def test_obtain_token(self):
+        # Logout first to be sure we're not authenticated
+        self.client.credentials()  # clears auth header
+        r = self.client.post(
+            "/get-api-auth-token/",
+            {"username": "tester", "password": "password123"},
+            format="json",
+        )
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
+        self.assertTrue(r.json().get("token"))
