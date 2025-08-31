@@ -101,3 +101,48 @@ class APIEndpointsTests(TestCase):
     def test_viewset_country_list(self):
         r = self.client.get("/api/viewsetcountries/")
         self.assertEqual(r.status_code, status.HTTP_200_OK)
+
+    # Create / Update / Delete via ViewSet
+    def test_create_employee(self):
+        payload = {
+            "FirstName": "Bruno",
+            "LastName": "Costa",
+            "TitleName": "QA Engineer",
+            "HasPassport": False,
+            "Salary": 2800,
+            "HireDate": str(date.today()),
+            "Notes": "Created via API test",
+            "Email": "bruno@example.com",
+            "PhoneNumber": "+351910000002",
+            "Department": self.dept.id,
+            "Country": self.country.id,
+        }
+        r = self.client.post("/api/viewsetemployees/", payload, format="json")
+        self.assertEqual(r.status_code, status.HTTP_201_CREATED, msg=r.content)
+        self.assertEqual(r.json().get("Email"), "bruno@example.com")
+        self.assertEqual(r.json().get("Department"), self.dept.id)
+        self.assertEqual(r.json().get("Country"), self.country.id)
+
+    def test_update_employee(self):
+        payload = {
+            "FirstName": "Ana",
+            "LastName": "Silva",
+            "TitleName": "Senior Developer",
+            "HasPassport": True,
+            "Salary": 4500,
+            "HireDate": str(self.employee.HireDate),
+            "Notes": "Updated",
+            "Email": "ana@example.com",
+            "PhoneNumber": "+351910000001",
+            "Department": self.dept.id,
+            "Country": self.country.id,
+        }
+        r = self.client.put(
+            f"/api/viewsetemployees/{self.employee.id}/", payload, format="json"
+        )
+        self.assertEqual(r.status_code, status.HTTP_200_OK, msg=r.content)
+        self.assertEqual(r.json().get("TitleName"), "Senior Developer")
+
+    def test_delete_employee(self):
+        r = self.client.delete(f"/api/viewsetemployees/{self.employee.id}/")
+        self.assertEqual(r.status_code, status.HTTP_204_NO_CONTENT)
