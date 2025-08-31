@@ -71,3 +71,12 @@ class APIEndpointsTests(TestCase):
     def test_mixin_employee_detail(self):
         r = self.client.get(f"/api/mbvemployees/{self.employee.id}")
         self.assertEqual(r.status_code, status.HTTP_200_OK)
+
+    # Generic API Views
+    def test_generic_employee_list(self):
+        r = self.client.get("/api/gbvemployees/")
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
+
+    def test_generic_employee_detail(self):
+        r = self.client.get(f"/api/gbvemployees/{self.employee.id}")
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
