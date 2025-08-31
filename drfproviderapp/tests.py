@@ -80,3 +80,24 @@ class APIEndpointsTests(TestCase):
     def test_generic_employee_detail(self):
         r = self.client.get(f"/api/gbvemployees/{self.employee.id}")
         self.assertEqual(r.status_code, status.HTTP_200_OK)
+
+    # ViewSets (router)
+    def test_viewset_employee_list(self):
+        r = self.client.get("/api/viewsetemployees/")
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
+        body = r.json()
+        # Works with or without pagination
+        self.assertTrue(isinstance(body, list) or "results" in body)
+
+    def test_viewset_employee_retrieve(self):
+        r = self.client.get(f"/api/viewsetemployees/{self.employee.id}/")
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
+        self.assertEqual(r.json().get("id"), self.employee.id)
+
+    def test_viewset_department_list(self):
+        r = self.client.get("/api/viewsetdepartments/")
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
+
+    def test_viewset_country_list(self):
+        r = self.client.get("/api/viewsetcountries/")
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
