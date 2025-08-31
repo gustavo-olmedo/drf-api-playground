@@ -1,4 +1,3 @@
-# drfproviderapp/tests/test_endpoints.py
 from datetime import date, timedelta
 
 from django.contrib.auth.models import User
@@ -13,7 +12,7 @@ from drfproviderapp.models import Employee, Department, Country
 class APIEndpointsTests(TestCase):
     @classmethod
     def setUpTestData(cls):
-        # Seed reference data (match your TitleCase fields)
+        # Seed reference data
         cls.dept = Department.objects.create(
             DeptName="Engineering",
             LocationName="Lisbon",

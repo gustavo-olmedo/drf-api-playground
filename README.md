@@ -124,6 +124,29 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
+## Testing
+
+This project includes automated tests for all endpoints
+(Function Based Views, Class Based Views, Mixins, Generics, and ViewSets).
+
+- Tests are located in:
+- drfproviderapp/tests.py
+
+To run all tests:
+
+```bash
+python manage.py test
+```
+
+Expected output:
+
+```bash
+Ran 16 tests in 0.591s
+
+OK
+Destroying test database for alias 'default'...
+```
+
 ## Testing the API
 
 - Browse the API with the DRF browsable interface at:
