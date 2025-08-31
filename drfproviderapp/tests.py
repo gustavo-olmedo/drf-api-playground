@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from django.contrib.auth.models import User
 from django.test import TestCase
 from rest_framework.test import APIClient
+from rest_framework import status
 from rest_framework.authtoken.models import Token
 
 from drfproviderapp.models import Employee, Department, Country
@@ -41,3 +42,14 @@ class APIEndpointsTests(TestCase):
         self.client = APIClient()
         # Attach token to every request
         self.client.credentials(HTTP_AUTHORIZATION=f"Token {self.token.key}")
+
+    # Function Based Views (FBV)
+    def test_fbv_employee_list(self):
+        r = self.client.get("/api/fbvemployees/")
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
+        self.assertIsInstance(r.json(), list)
+
+    def test_fbv_employee_detail(self):
+        r = self.client.get(f"/api/fbvemployees/{self.employee.id}")
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
+        self.assertEqual(r.json().get("id"), self.employee.id)
